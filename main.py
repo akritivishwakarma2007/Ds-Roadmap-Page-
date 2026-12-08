@@ -6,9 +6,11 @@ from typing import List, Optional
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from pymongo import MongoClient
+from pymongo.errors import ConfigurationError, OperationFailure, PyMongoError, ServerSelectionTimeoutError
 
 load_dotenv()
 
@@ -25,6 +27,21 @@ DAY_RE = re.compile(r"^\d{4}-\d{1,2}-\d{1,2}$")
 
 app = FastAPI(title="DS Roadmap API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+
+@app.exception_handler(PyMongoError)
+async def mongo_error(request, exc: PyMongoError):
+    """Turns a bare 500 into a readable reason (no passwords are ever included)."""
+    if isinstance(exc, ServerSelectionTimeoutError):
+        hint = "Cannot reach MongoDB. Check MONGODB_URL and Atlas > Network Access (allow 0.0.0.0/0)."
+    elif isinstance(exc, OperationFailure):
+        hint = "MongoDB rejected the login or the action. Check the username/password and the user's permissions."
+    elif isinstance(exc, ConfigurationError):
+        hint = "MONGODB_URL looks invalid. Re-copy it from Atlas > Connect > Drivers."
+    else:
+        hint = "MongoDB error."
+    print("MONGO ERROR:", type(exc).__name__, str(exc)[:300])
+    return JSONResponse(status_code=503, content={"error": type(exc).__name__, "hint": hint})
 
 
 def auth(x_api_key: Optional[str] = Header(default="")):
