@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data Science Roadmap</title>
+<meta name="claude:search" content="Interactive data science roadmap checklist with 11 phase tabs, from Python and statistics to machine learning, deep learning, GenAI, MLOps and BI. Tick off topics and track progress; progress is saved in the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#667085;--bd:#e3e6ee;--ac:#5b5bf0;--ok:#16a34a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1117;--card:#181b24;--tx:#e8eaf0;--mu:#9aa1b2;--bd:#292d3a;--ac:#8b8bff;--ok:#4ade80}}
+:root[data-theme="dark"]{--bg:#0f1117;--card:#181b24;--tx:#e8eaf0;--mu:#9aa1b2;--bd:#292d3a;--ac:#8b8bff;--ok:#4ade80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tab{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 12px;border-radius:20px;cursor:pointer;font-size:13px;white-space:nowrap}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tab.done::after{content:" ✓"}
+.g{color:var(--mu);margin:0 0 12px}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.sh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.sh b{font-size:16px}
+.sh span{font-size:12px;color:var(--mu);white-space:nowrap}
+.sh button,.rs{font-size:12px;border:1px solid var(--bd);background:none;color:var(--mu);border-radius:8px;padding:3px 8px;cursor:pointer}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 12px}
+li label{display:flex;gap:8px;align-items:flex-start;padding:5px 2px;cursor:pointer}
+input{accent-color:var(--ac);width:17px;height:17px;margin-top:2px;flex:none}
+li.c span{text-decoration:line-through;color:var(--mu)}
+.n{margin-top:8px;font-size:13px;color:var(--mu);border-top:1px dashed var(--bd);padding-top:8px}
+.n b{color:var(--tx)}
+.nav{display:flex;justify-content:space-between;margin:16px 0}
+.nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:10px;cursor:pointer}
+body{background:radial-gradient(circle at 12% 8%,rgba(99,102,241,.45),transparent 42%),radial-gradient(circle at 88% 14%,rgba(34,211,238,.35),transparent 40%),radial-gradient(circle at 70% 90%,rgba(236,72,153,.30),transparent 45%),var(--bg);background-attachment:fixed}
+.glass,.sec,.tab,.nav button{background:color-mix(in srgb,var(--card) 55%,transparent);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 28px rgba(40,40,100,.12)}
+.sec,.glass{border-radius:18px}
+.sec{transition:transform .2s}.sec:hover{transform:translateY(-2px)}
+.tabs{background:transparent;backdrop-filter:none}
+.tab.on{background:linear-gradient(135deg,#6366f1,#22d3ee);border-color:transparent}
+.bar{height:12px;background:rgba(127,127,160,.25)}.bar i{background:linear-gradient(90deg,#6366f1,#22d3ee,#ec4899)}
+.hero{padding:16px;margin-bottom:6px;display:grid;gap:12px}
+.mu{color:var(--mu);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{text-align:center;padding:10px 4px;border-radius:14px;background:rgba(127,127,160,.14)}
+.st b{display:block;font-size:26px;line-height:1.1}.st small{color:var(--mu);font-size:12px}
+.wk{display:flex;gap:6px;justify-content:center}
+.wd{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(127,127,160,.18);color:var(--mu)}
+.wd.on{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}.wd.t{outline:2px solid var(--ac);outline-offset:2px}
+.jr{display:flex;align-items:center;padding-top:22px;overflow-x:auto}
+.jn{position:relative;flex:none}
+.jn button{width:30px;height:30px;border-radius:50%;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-size:12px;cursor:pointer}
+.jn.d button{background:var(--ok);border-color:var(--ok);color:#fff}
+.jn.c button{background:linear-gradient(135deg,#6366f1,#22d3ee);border-color:transparent;color:#fff;box-shadow:0 0 0 5px rgba(99,102,241,.25)}
+.jn.c::before{content:"📍 You’re here";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap}
+.jl{flex:1;min-width:10px;height:3px;background:var(--bd)}.jl.d{background:var(--ok)}
+.sec li:hover{background:rgba(127,127,160,.12);border-radius:8px}
+.ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.ovg .sec{margin:0}
+.ph{cursor:pointer}.ro{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0;border-top:1px dashed var(--bd)}
+.rows{display:grid;gap:10px}.rw{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;transition:transform .2s}.rw:hover{transform:translateX(4px)}
+.rn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#22d3ee);color:#fff;font-size:13px;flex:none}
+.rb{flex:1}.rt{display:flex;justify-content:space-between;margin-bottom:5px}.ra{color:var(--mu);font-size:22px}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="hero glass"><div><h1>Data Science Roadmap</h1><div class="mu" id="here"></div></div>
+<div class="stats"><div class="st"><b id="sk">0</b><small>🔥 day streak</small></div><div class="st"><b id="bs">0</b><small>best streak</small></div><div class="st"><b id="td">0</b><small>ticked today</small></div></div>
+<div class="wk" id="wk"></div><div class="jr" id="jr"></div>
+<div style="display:flex;gap:10px;align-items:center"><div class="bar" style="flex:1"><i id="pb"></i></div><b id="pp">0%</b><button class="rs" id="rs">Reset all</button></div><div class="mu" id="sync" style="text-align:center"></div></header>
+
+<div class="tabs" id="tabs"></div>
+<div id="main"></div>
+<div class="nav"><button id="pv">← Previous</button><button id="nx">Next →</button></div>
+</div>
+<script>
+var D=[
+{t:"Programming",g:"Write clean, reusable Python code.",s:[
+["1. Python fundamentals","Variables and data types|Operators|Conditional statements|Loops|Functions and arguments|Lambda functions|List, tuple, set, dictionary|List and dict comprehensions|String manipulation|Exception handling|File handling|Modules and packages|Virtual environments and pip|Debugging|Iterators and generators|Decorators|OOP: classes, objects, constructors|OOP: inheritance, encapsulation|OOP: polymorphism, abstraction|JSON and CSV|Regular expressions","Tools: Python, Jupyter, VS Code, Colab"],
+["2. Python for Data Science","Read CSV, Excel, JSON, text|Working with APIs|Requests and HTTP basics|Data extraction|Data transformation|Dates and times|Missing and inconsistent data|Reusable data-processing functions|Logging and debugging data workflows","Practice: script that reads multiple CSVs, cleans, combines and exports a processed dataset."]]},
+{t:"Maths",g:"Understand the maths behind statistics and ML.",s:[
+["3. Linear Algebra","Scalars, vectors, matrices|Matrix dimensions and operations|Addition and subtraction|Matrix multiplication|Dot product|Transpose|Identity matrix|Inverse matrix|Determinants|Rank|Linear independence|Eigenvalues|Eigenvectors|Vector spaces|Norms and distances|SVD","Why: regression, neural nets, dimensionality reduction, recommenders."],
+["4. Calculus","Functions and graphs|Limits|Continuity|Differentiation and derivatives|Partial derivatives|Chain rule|Gradient|Gradient descent|Local and global minima/maxima|Integration basics|Multivariable calculus","Why: optimisation uses derivatives and gradients."],
+["5. Probability","Basic probability|Events and sample spaces|Independent and dependent events|Conditional probability|Bayes’ theorem|Permutations and combinations|Random variables|Discrete and continuous|PMF|PDF|CDF|Expected value|Variance and std deviation|Bernoulli|Binomial|Poisson|Uniform|Normal|Exponential|Geometric|Central Limit Theorem|Law of Large Numbers",""],
+["6. Statistics","Population and sample|Mean, median, mode|Range|Variance and std deviation|Quartiles and percentiles|IQR|Coefficient of variation|Skewness|Kurtosis|Covariance|Correlation (Pearson, Spearman)|Sampling techniques|Sampling distribution|Standard error|Confidence intervals|Hypothesis testing|Null and alternative hypotheses|P-value|Significance level|Type I and II errors|Z-test|T-test|Chi-square test|ANOVA|A/B testing|Power and effect size","Libraries: statistics, NumPy, Pandas, SciPy, Statsmodels. <b>Don’t memorise formulas</b>: learn when to use each method and how to read the output."]]},
+{t:"Data & EDA",g:"Handle real-world, imperfect datasets.",s:[
+["7. Data Collection","CSV and Excel|JSON files|Web APIs|Web scraping basics|SQL databases|Public datasets|Multi-source extraction|Ingestion pipelines|Data validation","Tools: Pandas, Requests, BeautifulSoup, SQL connectors"],
+["8. Cleaning and Preprocessing","Identify missing values|Remove or impute missing|Duplicate records|Inconsistent data types|String cleaning|Date and time conversion|Outliers|Data validation|Transformation|Normalization|Standardization|Encode categoricals|Imbalanced data|Detect data leakage|Train-test preparation","Libraries: Pandas, NumPy, Scikit-learn"],
+["9. Exploratory Data Analysis","Univariate analysis|Bivariate analysis|Multivariate analysis|Descriptive statistics|Distribution analysis|Correlation analysis|Outlier detection|Feature relationships|Group-based analysis|Business-question-driven EDA|Writing analytical conclusions",""],
+["10. Data Visualization","Bar charts|Line charts|Pie charts|Histograms|Box plots|Violin plots|Scatter plots|Pair plots|Heatmaps|KDE plots|Distribution plots|Time-series plots|Interactive dashboards|Choosing the right chart|Communicating insights","Tools: Matplotlib, Seaborn, Plotly, Power BI, Tableau. <b>Project:</b> full EDA on a real dataset with a report of 10+ insights."]]},
+{t:"SQL",g:"Retrieve, analyse and manipulate relational data.",s:[
+["11a. SQL: Beginner","Database fundamentals|Tables, rows, columns|Data types|CREATE, INSERT, UPDATE, DELETE|SELECT|WHERE|ORDER BY|DISTINCT|LIMIT|LIKE|BETWEEN|IN|IS NULL",""],
+["11b. SQL: Intermediate","Aggregate functions|GROUP BY|HAVING|INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL OUTER JOIN|CROSS JOIN|SELF JOIN|Subqueries|CASE statements|String functions|Date functions|Set operators|CTEs",""],
+["11c. SQL: Advanced","Window functions|ROW_NUMBER|RANK|DENSE_RANK|LAG and LEAD|Running totals|Moving averages|Recursive CTEs|Views|Indexes|Query optimization|Execution plans|Stored procedures|Transactions|ACID properties|Normalization","Databases: MySQL, PostgreSQL. <b>Practice:</b> solve 100+ SQL problems (joins, aggregations, subqueries, window functions)."]]},
+{t:"Machine Learning",g:"Train, evaluate, improve and interpret predictive models.",s:[
+["12. ML Foundations","What is ML?|AI vs ML vs DL|Types of ML|Supervised|Unsupervised|Semi-supervised|Reinforcement|Features and labels|Train, validation, test|Overfitting and underfitting|Bias-variance trade-off|Generalization|Data leakage|Cross-validation|Hyperparameter tuning",""],
+["13. Regression","Simple linear|Multiple linear|Polynomial|Ridge|Lasso|Elastic Net|Decision Tree|Random Forest|Gradient Boosting|XGBoost|LightGBM|CatBoost|MAE|MSE|RMSE|R-squared|Adjusted R-squared|MAPE and its limits",""],
+["14. Classification","Logistic Regression|KNN|Naive Bayes|Decision Tree|Random Forest|SVM|Gradient Boosting|XGBoost|LightGBM|CatBoost|Accuracy|Precision|Recall|F1-score|Confusion matrix|Specificity|ROC and AUC|Precision-recall curve|Log loss|Threshold tuning|Multiclass metrics",""],
+["15. Unsupervised Learning","K-Means|Hierarchical clustering|DBSCAN|Gaussian Mixture Models|Agglomerative clustering|PCA|t-SNE|UMAP|Association rules|Apriori|Market basket analysis",""],
+["16. Evaluation and Improvement","Train-test split|Stratified sampling|K-fold CV|Stratified K-fold|Leave-One-Out CV|Grid Search|Randomized Search|Feature selection|Feature importance|Feature engineering|Class imbalance|SMOTE|Ensembles|Bagging|Boosting|Stacking|Model calibration|Error analysis|Interpretability|SHAP|LIME","Main library: Scikit-learn. Extra: XGBoost, LightGBM, CatBoost, Imbalanced-learn, SHAP."]]},
+{t:"Advanced ML",g:"Feature engineering, advanced models and forecasting.",s:[
+["17. Feature Engineering","Numerical transformation|Categorical encoding|One-hot encoding|Ordinal encoding|Target encoding|Scaling|Normalization|Standardization|Binning|Date-time features|Text features|Interaction features|Polynomial features|Feature selection|Recursive Feature Elimination|Mutual information|Variance threshold|Domain-based features",""],
+["18. Advanced ML","Ensemble methods|Gradient boosting in depth|XGBoost optimization|LightGBM optimization|CatBoost optimization|Imbalanced classification|Anomaly detection|Isolation Forest|One-Class SVM|Local Outlier Factor|Recommendation systems|Collaborative filtering|Content-based filtering|Matrix factorization|Time-series forecasting",""],
+["19. Time-Series Analysis","Components|Trend and seasonality|Stationarity|Autocorrelation|Partial autocorrelation|Moving averages|Exponential smoothing|AR|MA|ARMA|ARIMA|SARIMA|Prophet|Time-series cross-validation|Forecast evaluation",""]]},
+{t:"Deep Learning",g:"Understand neural networks and when to use them.",s:[
+["20. Neural Network Fundamentals","Biological neuron analogy|Artificial neurons|Perceptron|Layers|Weights and biases|Forward propagation|Loss functions|Backpropagation|Gradient descent|Learning rate|Batch size|Epochs|ReLU|Sigmoid|Tanh|Softmax|SGD|Adam|RMSprop|Regularization|Dropout|Batch normalization|Early stopping",""],
+["21. DL Architectures","ANN|CNN|RNN|LSTM|GRU|Autoencoders|Transfer learning|Attention mechanism|Transformers|Vision Transformers","Frameworks: TensorFlow, Keras, PyTorch. Learn one deeply first; PyTorch is a good choice."]]},
+{t:"NLP & GenAI",g:"Work with text, language models and modern AI apps.",s:[
+["22. NLP","Text preprocessing|Tokenization|Stopword removal|Stemming|Lemmatization|N-grams|Bag of Words|TF-IDF|Word embeddings|Word2Vec|GloVe|FastText|Text classification|Sentiment analysis|Named Entity Recognition|Topic modelling|LDA|Sequence modelling|Transformer-based NLP","Libraries: NLTK, spaCy, Gensim, Hugging Face Transformers"],
+["23. Generative AI","What are LLMs?|Transformer architecture|Encoder and decoder|Self-attention|Positional encoding|Tokenization|Embeddings|Prompt engineering|Context windows|Temperature and sampling|Fine-tuning|PEFT|LoRA and QLoRA|RAG|Vector databases|Semantic search|Chunking strategies|Reranking|Evaluating LLM outputs|Hallucination reduction|Guardrails|LLM app development|AI agents and tool calling","Tools: Hugging Face, OpenAI, Gemini, LangChain, LangGraph, FAISS, Chroma. GenAI is an add-on specialization; it doesn’t replace stats, SQL, analysis or core ML."]]},
+{t:"Data Engineering",g:"Understand how data reaches analytics and ML systems.",s:[
+["24. Data Engineering","ETL and ELT|Batch processing|Stream processing|Data pipelines|Data warehouses|Data lakes|Data lakehouses|Data modelling|Star schema|Snowflake schema|Fact and dimension tables|Orchestration|Data quality|Data validation|Incremental loading|Partitioning","Tools: Airflow, Spark, PySpark, Kafka basics, dbt basics, PostgreSQL, cloud storage. You don’t need to become a full data engineer."]]},
+{t:"Deploy & MLOps",g:"Move models from notebooks into maintained applications.",s:[
+["25. Model Deployment","Saving and loading models|Pickle and Joblib|REST APIs|FastAPI|Flask|Input validation|Prediction endpoints|Error handling|Model serving|Streamlit|Gradio|Frontend integration|Docker fundamentals|Cloud deployment",""],
+["26. MLOps","Git and GitHub|Git branching|Experiment tracking|MLflow|Model versioning|Data versioning|DVC|Model registry|CI/CD basics|Automated testing|Model monitoring|Data drift|Concept drift|Model retraining|Logging|Reproducibility",""],
+["27. Cloud Fundamentals (pick ONE)","AWS: S3, EC2, IAM, SageMaker basics|Google Cloud: Storage, BigQuery, Vertex AI basics|Azure: Blob Storage, Azure ML basics","Don’t try to master all three at once."]]},
+{t:"BI & Business",g:"Turn data into decisions people can act on.",s:[
+["28. Power BI or Tableau (at least one)","Connecting data sources|Data transformation|Data modelling|Relationships|Measures and calculated columns|DAX basics (Power BI)|Filters and slicers|Interactive dashboards|KPI cards|Drill-downs|Dashboard design|Publishing and sharing reports",""],
+["29. Business and Analytical Skills","Business problems to data questions|Defining KPIs|Useful metrics|Root-cause analysis|Customer segmentation|Revenue and profitability analysis|Retention and churn|Cohort analysis|Funnel analysis|A/B testing interpretation|Writing recommendations|Presenting to non-technical stakeholders",""]]}
+];
+var K="ds-roadmap-v1",DK="ds-roadmap-days",S={},L={},cur=0,armed=false;
+try{S=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){S={}}
+try{L=JSON.parse(localStorage.getItem(DK)||"{}")||{}}catch(e){L={}}
+function dk(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function log(n){var k=dk(new Date());L[k]=Math.max(0,(L[k]||0)+n);if(!L[k])delete L[k];try{localStorage.setItem(DK,JSON.stringify(L))}catch(e){}}
+function streak(){var d=new Date(),n=0;if(!L[dk(d)])d.setDate(d.getDate()-1);while(L[dk(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
+function best(){var t=Object.keys(L).map(function(k){var a=k.split("-");return new Date(+a[0],a[1]-1,+a[2]).getTime()}).sort(function(a,b){return a-b}),b=0,r=0,p=0;t.forEach(function(x){r=(p&&Math.round((x-p)/864e5)==1)?r+1:1;if(r>b)b=r;p=x});return b}
+function ov(){var h='<p class="g">Tap a phase to open its checklist.</p><div class="rows">';
+ D.forEach(function(P,p){var c=pc(p),q=Math.round(100*c[0]/c[1]);
+  h+='<div class="rw ph glass" data-p="'+p+'"><span class="rn">'+(q==100?"✓":p+1)+'</span><div class="rb"><div class="rt"><b>'+esc(P.t)+'</b><span>'+q+'%</span></div><div class="bar" style="height:8px"><i style="width:'+q+'%"></i></div></div><span class="ra">›</span></div>'});
+ return h+"</div>"}
+function ovOld(){var h='<p class="g">Your full roadmap at a glance — 11 phases, 29 sections. Tap a phase to open its checklist.</p><div class="ovg">';
+ D.forEach(function(P,p){var c=pc(p),q=Math.round(100*c[0]/c[1]);
+  h+='<div class="sec ph" data-p="'+p+'"><div class="sh"><b>Phase '+(p+1)+" · "+esc(P.t)+'</b><span>'+c[0]+"/"+c[1]+'</span></div><div class="mu">'+esc(P.g)+'</div><div class="bar" style="margin:8px 0"><i style="width:'+q+'%"></i></div>';
+  P.s.forEach(function(s,si){var x=cnt(p,si);h+='<div class="ro"><span>'+(x[0]==x[1]?"✅":"⬜")+" "+esc(s[0])+'</span><span>'+x[0]+"/"+x[1]+"</span></div>"});
+  h+="</div>"});return h+"</div>"}
+document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest(".ph");if(el){cur=+el.dataset.p;render();window.scrollTo(0,0)}});
+function where(){for(var p=0;p<D.length;p++){var c=pc(p);if(c[0]<c[1])return p}return D.length-1}
+function hdr(pr){
+ var td=L[dk(new Date())]||0,s=streak();
+ document.getElementById("sk").textContent=s;document.getElementById("bs").textContent=Math.max(best(),s);document.getElementById("td").textContent=td;
+ var w="",n=["S","M","T","W","T","F","S"];
+ for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);w+='<div class="wd'+(L[dk(d)]?" on":"")+(i==0?" t":"")+'">'+n[d.getDay()]+"</div>"}
+ document.getElementById("wk").innerHTML=w;
+ var cp=where(),j="";
+ D.forEach(function(_,p){var c=pc(p),dn=c[0]==c[1];
+  if(p)j+='<div class="jl'+(pc(p-1)[0]==pc(p-1)[1]?" d":"")+'"></div>';
+  j+='<div class="jn'+(dn?" d":p==cp?" c":"")+'"><button data-p="'+p+'" title="'+D[p].t+'">'+(dn?"✓":p+1)+"</button></div>"});
+ document.getElementById("jr").innerHTML=j;
+ var cc=pc(cp),msg=pr==100?"🎉 Roadmap complete!":"Now: Phase "+(cp+1)+" · "+D[cp].t+" ("+Math.round(100*cc[0]/cc[1])+"%)";
+ document.getElementById("here").textContent=msg+(td?" · streak is safe today ✅":" · tick one topic to keep your streak alive");
+}
+var API=location.protocol==="file:"?"http://localhost:8000/api":"/api",R=null,AK="";
+try{AK=localStorage.getItem("ds-key")||""}catch(e){}
+function setSync(t){var e=document.getElementById("sync");if(e)e.textContent=t}
+function api(p,o,retry){o=o||{};o.headers={"Content-Type":"application/json","X-API-Key":AK};
+ return fetch(API+p,o).then(function(r){
+  if(r.status==401&&!retry){var k=window.prompt("Enter your access key");if(k){AK=k;try{localStorage.setItem("ds-key",k)}catch(e){}return api(p,o,1)}}
+  if(!r.ok)throw new Error(r.status);return r.json()})}
+function save(noLog){
+ try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+ if(R===null)return;
+ var add=[],rem=[],k;
+ for(k in S)if(!R[k])add.push(k);
+ for(k in R)if(!S[k])rem.push(k);
+ if(!add.length&&!rem.length)return;
+ R=Object.assign({},S);setSync("☁️ Saving…");
+ api("/sync",{method:"POST",body:JSON.stringify({add:add,remove:rem,day:dk(new Date()),delta:noLog===true?0:add.length-rem.length})})
+  .then(function(){setSync("☁️ Saved to MongoDB")}).catch(function(){setSync("⚠️ Offline: saved on this device only")})}
+function loadState(){setSync("☁️ Loading…");
+ api("/state").then(function(d){S=d.ticks||{};L=d.days||{};R=Object.assign({},S);
+  try{localStorage.setItem(K,JSON.stringify(S));localStorage.setItem(DK,JSON.stringify(L))}catch(e){}
+  setSync("☁️ Synced with MongoDB");render()}).catch(function(){R=null;setSync("⚠️ Offline: using data from this device")})}
+function items(s){return s[1].split("|")}
+function cnt(p,si){var s=D[p].s[si],n=items(s).length,d=0;for(var i=0;i<n;i++)if(S[p+"."+si+"."+i])d++;return[d,n]}
+function pc(p){var d=0,n=0;D[p].s.forEach(function(_,si){var c=cnt(p,si);d+=c[0];n+=c[1]});return[d,n]}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+ var td=0,tn=0,h='<button class="tab'+(cur<0?" on":"")+'" data-p="-1">🗺️ Full roadmap</button>';
+ D.forEach(function(_,p){var c=pc(p);td+=c[0];tn+=c[1];
+  h+='<button class="tab'+(p==cur?" on":"")+(c[0]==c[1]?" done":"")+'" data-p="'+p+'">'+(p+1)+". "+D[p].t+" · "+Math.round(100*c[0]/c[1])+"%</button>"});
+ document.getElementById("tabs").innerHTML=h;
+ var pr=Math.round(100*td/tn);
+ document.getElementById("pb").style.width=pr+"%";
+ document.getElementById("pp").textContent=pr+"%";hdr(pr);
+ if(cur<0){document.getElementById("main").innerHTML=ov();document.getElementById("pv").style.visibility="hidden";document.getElementById("nx").style.visibility="visible";return}
+ var P=D[cur],m='<p class="g"><b>Phase '+(cur+1)+" — "+esc(P.t)+".</b> Goal: "+esc(P.g)+"</p>";
+ P.s.forEach(function(s,si){var c=cnt(cur,si);
+  m+='<div class="sec"><div class="sh"><b>'+(si+1)+". "+esc(s[0].replace(/^\d+[a-c]?\.\s*/,""))+'</b><span>'+c[0]+"/"+c[1]+' <button data-all="'+si+'">'+(c[0]==c[1]?"Clear":"Tick all")+'</button></span></div><ul>';
+  items(s).forEach(function(t,i){var k=cur+"."+si+"."+i,on=S[k];
+   m+='<li class="'+(on?"c":"")+'"><label><input type="checkbox" data-k="'+k+'"'+(on?" checked":"")+"><span>"+esc(t)+"</span></label></li>"});
+  m+="</ul>"+(s[2]?'<div class="n">'+s[2]+"</div>":"")+"</div>"});
+ document.getElementById("main").innerHTML=m;
+ document.getElementById("pv").style.visibility=cur?"visible":"hidden";
+ document.getElementById("nx").style.visibility=cur<D.length-1?"visible":"hidden";
+}
+document.addEventListener("click",function(e){
+ var t=e.target;
+ if(t.dataset.p!==undefined){cur=+t.dataset.p;render();window.scrollTo(0,0)}
+ else if(t.dataset.k){if(t.checked){S[t.dataset.k]=1;log(1)}else{delete S[t.dataset.k];log(-1)}save();render()}
+ else if(t.dataset.all!==undefined){var si=+t.dataset.all,c=cnt(cur,si),on=c[0]!=c[1];
+  var dl=0;for(var i=0;i<c[1];i++){var k=cur+"."+si+"."+i;if(on&&!S[k]){S[k]=1;dl++}else if(!on&&S[k]){delete S[k];dl--}}log(dl);save();render()}
+ else if(t.id=="pv"){cur--;render();window.scrollTo(0,0)}
+ else if(t.id=="nx"){cur++;render();window.scrollTo(0,0)}
+ else if(t.id=="rs"){if(!armed){armed=true;t.textContent="Click again to confirm";setTimeout(function(){armed=false;t.textContent="Reset all"},3000)}
+  else{S={};save(true);armed=false;t.textContent="Reset all";render()}}
+});
+cur=-1;render();loadState();
+</script>
+</body>
+</html>
