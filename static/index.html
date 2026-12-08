@@ -76,6 +76,7 @@ body{background:radial-gradient(circle at 12% 8%,rgba(99,102,241,.45),transparen
 <div id="main"></div>
 <div class="nav"><button id="pv">← Previous</button><button id="nx">Next →</button></div>
 </div>
+<script src="config.js"></script>
 <script>
 var D=[
 {t:"Programming",g:"Write clean, reusable Python code.",s:[
@@ -153,7 +154,7 @@ function hdr(pr){
  var cc=pc(cp),msg=pr==100?"🎉 Roadmap complete!":"Now: Phase "+(cp+1)+" · "+D[cp].t+" ("+Math.round(100*cc[0]/cc[1])+"%)";
  document.getElementById("here").textContent=msg+(td?" · streak is safe today ✅":" · tick one topic to keep your streak alive");
 }
-var API=location.protocol==="file:"?"http://localhost:8000/api":"/api",R=null,AK="";
+var API=window.API_URL||(location.protocol==="file:"?"http://localhost:8000/api":"/api"),R=null,AK="";
 try{AK=localStorage.getItem("ds-key")||""}catch(e){}
 function setSync(t){var e=document.getElementById("sync");if(e)e.textContent=t}
 function api(p,o,retry){o=o||{};o.headers={"Content-Type":"application/json","X-API-Key":AK};
